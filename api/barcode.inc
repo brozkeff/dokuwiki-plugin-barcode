@@ -28,10 +28,10 @@ class QRProvider {
 
   function _IMG($url, $id, $class) {
     $out = '<img src="' . $url . '" alt="barcode"';
-    if ($id) {
+    if ($id != '') {
       $out .= ' id="' . $id . '"';
     }
-    if ($class) {
+    if ($class != '') {
       $out .= ' class="' . $class . '"';
     }
     $out .= ' />';

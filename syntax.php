@@ -39,6 +39,7 @@ class syntax_plugin_barcode extends DokuWiki_Syntax_Plugin {
     $p['mode'] = 0;
     $p['size'] = 'M';
     $p['text'] = wl($ID, '', true);
+    $p['id'] = '';
     $last = count($paramsArr);
     for ($i = 3; $i < $last; $i++) {
       $currentParam = $paramsArr[$i];
@@ -68,8 +69,7 @@ class syntax_plugin_barcode extends DokuWiki_Syntax_Plugin {
     }
     $provider = $this->getConf('provider');
     $service = QRProvider::getService($provider);
-    $out .= $service->render($p);
-    return $out;
+    return $service->render($p);
   }
 
   function render($mode, Doku_Renderer $renderer, $data) {

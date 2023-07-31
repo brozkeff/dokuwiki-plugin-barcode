@@ -1,7 +1,7 @@
 base   barcode
-author eIrOcA
-email  staff@eiroca.net
-date   2019-02-24
+author eIrOcA, Runout
+email  office+dwbarcode@runout.at
+date   2023-07-31
 name   barcode -- 2D-Barcode Plugin
 desc   2D-Barcode Plugin. Syntax: ~~BARCODE~id=css_id~class=css_class~mode=0~size=M~caption=x~url=http://myurl.com~~
-url    http://www.eiroca.net/doku_barcode
+url    https://gitlab.com/dokuwiki-plugins/barcode/

@@ -38,10 +38,10 @@ class QR_qrencode extends QRProvider {
 				break;
 		}
 		foreach(array("level", "symversion", "margin", "dpi", "type") as $optional) {
-			if ($p[$optional]) $resultStr .= "--".$optional."=".preg_replace("/[\W]/", "", $p[$optional])." ";
+			if (isset($p[$optional])) $resultStr .= "--".$optional."=".preg_replace("/[\W]/", "", $p[$optional])." ";
 		}
                 foreach(array("structured", "ignorecase", "8bit", "micro") as $optional) {
-                         if ($p[$optional]) $resultStr .= "--".$optional." ";
+                        if (isset($p[$optional])) $resultStr .= "--".$optional." ";
                 }
 
 		$filename = preg_replace("/[\W]/", "", substr(strtolower($text), 0, 250)).".png";
