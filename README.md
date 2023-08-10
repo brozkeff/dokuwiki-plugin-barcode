@@ -1,18 +1,36 @@
-# dokuwiki-plugin-barcode
+# Dokuwiki Plugin: barcode
 
-Fork by Runout. Includes abiity to generate qrcodes locally with `qrencode`.
+## Fork by Runout
+
+Includes some enhancements:
+
+* generate qrcodes locally with `qrencode` library
+* render the QR-Code base64-encoded inline
+* PHP 8.2 ready
+
+## Description
 
 Dokuwiki plugin to create 2D-Barcodes using different providers.
 
-Barcode generates 2D barcodes using different providers, currently:
- * qrencode (uses locally installed qrencode library)
- * Google Charts
- * Kaywa
- * I-nigma
- * QRServer
+* qrencode (uses locally installed `qrencode` library)
+* Google Charts
+* Kaywa
+* I-nigma
+* QRServer
 
 Layout of the barcode can be definited by CSS styles.
 
-https://gitlab.com/dokuwiki-plugins/barcode
-[Doku](https://www.dokuwiki.org/plugin:barcode)
-[Original site](http://www.eiroca.net/doku_barcode)
+## Provider qrencode
+
+Requires the `qrencode` library. Eg for Debian:
+
+```bash
+apt install qrencode
+```
+
+
+## Links
+
+- https://gitlab.com/dokuwiki-plugins/barcode
+- [Doku](https://www.dokuwiki.org/plugin:barcode)
+- [Original site](http://www.eiroca.net/doku_barcode)
