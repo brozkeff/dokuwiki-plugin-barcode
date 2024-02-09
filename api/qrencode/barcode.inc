@@ -40,6 +40,23 @@ class QR_qrencode extends QRProvider {
 		foreach(array("level", "symversion", "margin", "dpi", "type") as $optional) {
 			if (isset($p[$optional])) $resultStr .= "--".$optional."=".preg_replace("/[\W]/", "", $p[$optional])." ";
 		}
+
+                if (isset($p["foreground"])) {
+                        $resultStr .= "--foreground=".preg_replace("/[\W]/", "", $p["foreground"])." ";
+                }
+                if (isset($p["fgcolor"])) {
+                        $resultStr .= "--foreground=".preg_replace("/[\W]/", "", $p["fgcolor"])." ";
+                }
+                if (isset($p["background"])) {
+                        $resultStr .= "--background=".preg_replace("/[\W]/", "", $p["background"])." ";
+                }
+                if (isset($p["bgcolor"])) {
+                        $resultStr .= "--background=".preg_replace("/[\W]/", "", $p["bgcolor"])." ";
+                }
+                foreach(array("structured", "ignorecase", "8bit", "micro") as $optional) {
+                        if (isset($p[$optional])) $resultStr .= "--".$optional." ";
+                }
+
                 foreach(array("structured", "ignorecase", "8bit", "micro") as $optional) {
                         if (isset($p[$optional])) $resultStr .= "--".$optional." ";
                 }
