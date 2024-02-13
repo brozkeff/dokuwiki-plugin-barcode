@@ -25,11 +25,16 @@ class QR_zint extends QRProvider {
 			$resultStr .= "--data='" . $text . "' ";
 		}
 		
-                if (!isset($p["size"])) {
-                        $p["size"] = "M";
+                if (!isset($p["scale"])) {
+			if (isset($p["size"])) {
+				$p["scale"] = $p["size"];
+			}
+			else {
+                        	$p["scale"] = "M";
+			}
                 }
 
-		switch($p['size']) {
+		switch($p['scale']) {
 			case '':
 				$resultStr .= "--scale=2 ";
 			case 'S':
