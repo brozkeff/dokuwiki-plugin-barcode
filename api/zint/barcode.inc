@@ -17,13 +17,13 @@ class QR_zint extends QRProvider {
 		global $conf, $ID;
 		$resultStr = "--direct --filetype='PNG' ";
 
-		$text = escapeshellcmd($p['text']);
-		if ($text == "") {
-			$resultStr .= "--data='" . date("D M d, Y H:m:s") . "' ";
+                if (!isset($p["data"]) && isset($p["text"])) {
+                        $p["data"] = $p["text"];
+                }
+		if ($p["data"] == "") {
+			$p["data"] = date("D M d, Y H:m:s");
 		}
-		else {
-			$resultStr .= "--data='" . $text . "' ";
-		}
+		$resultStr .= "--data='" . escapeshellcmd($p['data']) . "' ";
 		
                 if (!isset($p["scale"])) {
 			if (isset($p["size"])) {
