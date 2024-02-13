@@ -14,7 +14,7 @@ Includes some enhancements:
 Dokuwiki plugin to create 2D-Barcodes using different providers.
 
 * qrencode (uses locally installed `qrencode` library)
-* qrencode (uses locally installed `qrencode` library)
+* zint (uses locally installed `zint` library)
   lookup the `zint` manpage for details!
 * Google Charts
 * Kaywa
