@@ -27,12 +27,12 @@ class QRProvider {
   }
 
   function _IMG($url, $id, $class) {
-    $out = '<img src="' . $url . '" alt="barcode"';
+    $out = '<img src="' . htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" alt="barcode"';
     if ($id != '') {
-      $out .= ' id="' . $id . '"';
+      $out .= ' id="' . htmlspecialchars($id, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"';
     }
     if ($class != '') {
-      $out .= ' class="' . $class . '"';
+      $out .= ' class="' . htmlspecialchars($class, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"';
     }
     $out .= ' />';
     return $out;

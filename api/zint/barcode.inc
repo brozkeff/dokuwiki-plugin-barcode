@@ -14,7 +14,6 @@
 class QR_zint extends QRProvider {
 	// linux, zint
 	function render(&$p) {
-		global $conf, $ID;
 		$resultStr = "--direct --filetype='PNG' ";
 
                 if (!isset($p["data"]) && isset($p["text"])) {
@@ -23,7 +22,7 @@ class QR_zint extends QRProvider {
 		if ($p["data"] == "") {
 			$p["data"] = date("D M d, Y H:m:s");
 		}
-		$resultStr .= "--data='" . escapeshellcmd($p['data']) . "' ";
+		$resultStr .= "--data=" . escapeshellarg($p['data']) . " ";
 		
                 if (!isset($p["scale"])) {
 			if (isset($p["size"])) {
@@ -37,6 +36,7 @@ class QR_zint extends QRProvider {
 		switch($p['scale']) {
 			case '':
 				$resultStr .= "--scale=2 ";
+				break;
 			case 'S':
 				$resultStr .= "--scale=1 ";
 				break;
@@ -50,9 +50,9 @@ class QR_zint extends QRProvider {
 				$resultStr .= "--scale=8 ";
 				break;
 			default:
-                                $size = float($p['size']);
-				if ($size>0.5 and $size<100) {
-					$resultStr .= "--scale=" . string($size) . " ";
+                                $size = filter_var($p['scale'], FILTER_VALIDATE_FLOAT);
+				if ($size !== false && $size > 0.5 && $size < 100) {
+					$resultStr .= "--scale=" . $size . " ";
 				}
 				else {
 					$resultStr .= "--scale=2 ";
@@ -63,22 +63,18 @@ class QR_zint extends QRProvider {
                 // TYPE is the number or name of the  barcode  symbology.
                 // To see what types are available, use the -t | --types  option.
                 if (!isset($p['barcode'])) {
-                        $p['barcode'] = 'qrcode';
+                        $p['barcode'] = '58';
                 }
 
 		if (!isset($p["border"])) {
 			$p["border"] = "4";
 		}
 
-                if (!isset($p["vwhitesp"])) {
-                        $p["vwhitesp"] = "4";
-                }
-
                 if (!isset($p["whitesp"])) {
                         $p["whitesp"] = "4";
                 }
 
-		foreach(array(i"barcode", "bg", "border", "dotsize", "fg", "height", "primary", "rotate", "secure", "vers", "vwhitesp", "whitesp") as $optional) {
+		foreach(array("barcode", "bg", "border", "dotsize", "fg", "height", "primary", "rotate", "secure", "vers", "vwhitesp", "whitesp") as $optional) {
 			if (isset($p[$optional])) $resultStr .= "--".$optional."=".preg_replace("/[\W]/", "", $p[$optional])." ";
 		}
 
