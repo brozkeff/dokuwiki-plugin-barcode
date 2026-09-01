@@ -34,11 +34,14 @@ class syntax_plugin_barcode extends DokuWiki_Syntax_Plugin {
   function handle($match, $state, $pos, Doku_Handler $handler) {
     global $ID;
     $paramsArr = explode('~', $match);
-    $p = [ ];
-    $p['mode'] = 0;
-    $p['size'] = 'M';
-    $p['text'] = wl($ID, '', true);
-    $p['id'] = '';
+    $p = [
+      'mode' => 0,
+      'size' => 'M',
+      'text' => wl($ID, '', true),
+      'id' => '',
+      'class' => '',
+      'caption' => '',
+    ];
     $last = count($paramsArr);
     for ($i = 3; $i < $last; $i++) {
       $currentParam = $paramsArr[$i];
@@ -53,16 +56,16 @@ class syntax_plugin_barcode extends DokuWiki_Syntax_Plugin {
           $p['text'] = 'TEL:' . substr($currentParam, 4);
           break;
         case 'sms' :
-          $p['text'] = 'SMSTO:' . $param[1] . ':' . $param[2];
+          $p['text'] = 'SMSTO:' . ($param[1] ?? '') . ':' . ($param[2] ?? '');
           break;
         case 'contact' :
-          $p['text'] = 'BEGIN:VCARD\nN:' . $param[1] . '\nTEL:' . $param[2] . '\nEMAIL:' . $param[3] . '\nEND:VCARD';
+          $p['text'] = 'BEGIN:VCARD\nN:' . ($param[1] ?? '') . '\nTEL:' . ($param[2] ?? '') . '\nEMAIL:' . ($param[3] ?? '') . '\nEND:VCARD';
           break;
         case 'text' :
           $p['text'] = substr($currentParam, 5);
           break;
         default :
-          $p[$param[0]] = $param[1];
+          $p[$param[0]] = $param[1] ?? '';
           break;
       }
     }
