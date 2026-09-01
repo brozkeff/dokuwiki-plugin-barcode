@@ -11,12 +11,12 @@
  */
 class QR_kawa extends QRProvider {
 
-  // http://qrcode.kaywa.com/
+  // https://qrcode.kaywa.com/
   function render(&$p) {
     $first = true;
     $size = $p['size'];
     $text = $p['text'];
-    $resultStr = 'http://qrcode.kaywa.com/img.php?';
+    $resultStr = 'https://qrcode.kaywa.com/img.php?';
     switch ($size) {
       case 'S' :
         $resultStr .= $this->addParam($first, 's=4');
