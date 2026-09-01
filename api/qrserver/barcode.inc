@@ -16,7 +16,7 @@ class QR_qrserver extends QRProvider {
     $first = true;
     $size = $p['size'];
     $text = $p['text'];
-    $resultStr = 'http://api.qrserver.com/v1/create-qr-code/?';
+    $resultStr = 'https://api.qrserver.com/v1/create-qr-code/?';
     switch ($size) {
       case 'S' :
         $resultStr .= $this->addParam($first, 'size=120x120');
