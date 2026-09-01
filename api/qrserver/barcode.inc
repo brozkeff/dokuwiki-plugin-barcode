@@ -38,7 +38,7 @@ class QR_qrserver extends QRProvider {
     foreach (array (
         'charset-source', 'charset-target', 'ecc', 'color', 'bgcolor', 'margin', 'qzone'
     ) as $optional) {
-      if (!empty($p[$optional])) $resultStr .= $this->addParam($first, $optional . '=' . $p[$optional]);
+      if (!empty($p[$optional])) $resultStr .= $this->addParam($first, $optional . '=' . urlencode($p[$optional]));
     }
     return $this->_IMG($resultStr, $p['id'], $p['class']);
   }
