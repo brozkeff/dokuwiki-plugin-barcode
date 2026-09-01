@@ -16,7 +16,7 @@ class QR_qrserver extends QRProvider {
     $first = true;
     $size = $p['size'];
     $text = $p['text'];
-    $resultStr = 'http://api.qrserver.com/v1/create-qr-code/?';
+    $resultStr = 'https://api.qrserver.com/v1/create-qr-code/?';
     switch ($size) {
       case 'S' :
         $resultStr .= $this->addParam($first, 'size=120x120');
@@ -38,7 +38,7 @@ class QR_qrserver extends QRProvider {
     foreach (array (
         'charset-source', 'charset-target', 'ecc', 'color', 'bgcolor', 'margin', 'qzone'
     ) as $optional) {
-      if ($p[$optional]) $resultStr .= $this->addParam($first, $optional . '=' . $p[$optional]);
+      if (!empty($p[$optional])) $resultStr .= $this->addParam($first, $optional . '=' . urlencode($p[$optional]));
     }
     return $this->_IMG($resultStr, $p['id'], $p['class']);
   }
