@@ -1,82 +1,59 @@
-# DokuWiki Barcode Plugin
+# Dokuwiki Plugin: barcode
 
-This maintained fork updates the Barcode plugin for current DokuWiki releases
-and PHP 8.2 or newer.
+Renders a 2D barcode in Dokuwiki.
 
-It generates QR codes and other barcodes through a local command-line encoder
-or a remote image service. The default provider is QRServer over HTTPS.
+Code based on the barcode plugin from [eIrOcA](http://www.eiroca.net/doku_barcode).
 
-## Syntax
+## Fork by Runout
 
-Insert a QR code for the current page:
+The intention for this fork was to
 
-```text
-~~BARCODE~~
+* be independent from external providers.
+* get rid of external traffic.
+* not providing payload information to 3rd party.
+
+It includes some enhancements:
+
+* generate QR-codes locally with `qrencode` library
+* generate barcodes of various types locally with `zint` library
+* render the Code base64-encoded inline
+* PHP 8.2 ready
+
+## Description
+
+Dokuwiki plugin to create 2D-Barcodes using different providers.
+
+* **qrencode** (uses locally installed `qrencode` library)
+* **zint** (uses locally installed `zint` library).
+  See the `zint` manpage for details!
+* **Kaywa**
+* **QRServer**
+* ~~Google Charts~~ (service unavailable. Provider will be removed.)
+* ~~I-nigma~~  (service unavailable. Provider will be removed.)
+
+Layout of the barcode can be definited by CSS styles.
+
+## Provider qrencode
+
+Requires the `qrencode` library. Eg for Debian:
+
+```bash
+apt install qrencode
 ```
 
-Encode a specific URL and apply HTML attributes:
+## Provider zint
 
-```text
-~~BARCODE~url=https://example.com~size=L~id=example-code~class=barcode~~
+Requires the `zint` library. Eg for Debian:
+
+```bash
+apt install zint
 ```
 
-The plugin also supports `tel`, `sms`, `contact`, and `text` payloads. Provider-
-specific options can be added with the same `key=value` syntax.
+[Zint](https://www.zint.org.uk/) supports a lot of different [barcode types](https://www.zint.org.uk/manual/chapter/6/1). Lookup the [manpage](https://www.zint.org.uk/manual/chapter/4)!
 
-## Providers
 
-- `qrserver`: Remote QR generation over HTTPS; enabled by default.
-- `qrencode`: Local QR generation with the `qrencode` command.
-- `zint`: Local generation of QR codes and other barcode formats with `zint`.
-- `google`: Legacy Google Charts provider; retained for compatibility but the
-  service is obsolete and should not be used for new installations.
-- `kawa` and `inigma`: Legacy remote providers retained for compatibility.
+## Links
 
-Select the provider in DokuWiki's Configuration Manager.
-
-### Local providers
-
-On Debian or Ubuntu, install both supported command-line encoders with:
-
-```shell
-sudo apt install qrencode zint
-```
-
-Local generation keeps encoded data on the wiki server. Ensure PHP is allowed
-to execute the selected command.
-
-## Installation
-
-Install the release archive using DokuWiki's Extension Manager, or clone the
-repository as `lib/plugins/barcode`:
-
-```shell
-git clone https://github.com/brozkeff/dokuwiki-plugin-barcode.git \
-  lib/plugins/barcode
-```
-
-## Compatibility
-
-The maintained fork is tested on PHP 8.2, 8.3, and 8.4. It retains DokuWiki's
-legacy plugin class names because current DokuWiki releases provide compatible
-aliases for them.
-
-## Development
-
-Run a syntax check over the PHP sources:
-
-```shell
-find . -type f \( -name '*.php' -o -name '*.inc' \) -print0 \
-  | xargs -0 -n1 php -l
-```
-
-## Upstream and credits
-
-This repository is based on the Barcode plugin by eIrOcA and the later work by
-Runout. Compatibility fixes should be proposed to the
-[GitLab upstream](https://gitlab.com/dokuwiki-plugins/barcode) where practical.
-
-- [DokuWiki plugin page](https://www.dokuwiki.org/plugin:barcode)
-- [Original plugin site](http://www.eiroca.net/doku_barcode)
-
-The plugin is licensed under GPL version 3 or later. See `COPYING`.
+- https://gitlab.com/dokuwiki-plugins/barcode
+- [Doku](https://www.dokuwiki.org/plugin:barcode)
+- [Original site](http://www.eiroca.net/doku_barcode)
