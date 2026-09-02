@@ -16,7 +16,7 @@ class QR_qrencode extends QRProvider {
 	function render(&$p) {
 		global $conf, $ID;
 		$size = $p['size'];
-		$text = escapeshellcmd($p['text']);
+		$text = $p['text'];
 		if ($text == "") {
 			$text = date("D M d, Y H:m:s");
 		}
@@ -62,7 +62,7 @@ class QR_qrencode extends QRProvider {
                 }
 
 		$filename = preg_replace("/[\W]/", "", substr(strtolower($text), 0, 250)).".png";
-		$uri = shell_exec("qrencode ".$resultStr." -o - '".$text."'");
+		$uri = shell_exec("qrencode ".$resultStr." -o - ".escapeshellarg($text));
 		$uri = 'data:image/png;base64,' . base64_encode($uri);
 		return $this->_IMG($uri, $p['id'], $p['class']);
 
